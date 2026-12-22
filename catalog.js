@@ -80,7 +80,7 @@ const movies = [
     "s": "Netflix",
     "t": "Song Sung Blue",
     "year": "2025",
-    "g": "Biographical music drama",
+    "g": "Biographical music drama / romance",
     "a": "Hugh Jackman, Kate Hudson, Michael Imperioli",
     "d": "Two struggling Milwaukee musicians discover an unexpected opportunity when they form a Neil Diamond tribute band.",
     "id": "tt30343021",
@@ -90,9 +90,45 @@ const movies = [
   },
   {
     "s": "Netflix",
+    "t": "Rebel Ridge",
+    "year": "2024",
+    "g": "Action thriller",
+    "a": "Aaron Pierre, Don Johnson, AnnaSophia Robb",
+    "d": "When police seize the money he needs to bail out his cousin, a former Marine uncovers a pattern of abuse in a small Louisiana town.",
+    "id": "tt11301886",
+    "r": "6.8",
+    "source": "https://www.justwatch.com/us/movie/rebel-ridge",
+    "kind": "movie"
+  },
+  {
+    "s": "Netflix",
+    "t": "The Rip",
+    "year": "2026",
+    "g": "Crime thriller",
+    "a": "Matt Damon, Ben Affleck, Steven Yeun",
+    "d": "A Miami narcotics squad finds millions in cash inside a stash house. As word spreads, the officers start questioning who among them can be trusted.",
+    "id": "tt32642706",
+    "r": "6.7",
+    "source": "https://www.justwatch.com/us/movie/rip-0",
+    "kind": "movie"
+  },
+  {
+    "s": "Netflix",
+    "t": "The Six Triple Eight",
+    "year": "2024",
+    "g": "Historical war drama",
+    "a": "Kerry Washington, Ebony Obsidian, Milauna Jackson",
+    "d": "An all-Black battalion of women takes on a mountain of undelivered mail connecting American troops in Europe with their families back home.",
+    "id": "tt24458622",
+    "r": "6.7",
+    "source": "https://www.justwatch.com/us/movie/six-triple-eight",
+    "kind": "movie"
+  },
+  {
+    "s": "Netflix",
     "t": "Carolina Caroline",
     "year": "2025 · U.S. release 2026",
-    "g": "Crime thriller",
+    "g": "Crime thriller / romance",
     "a": "Samara Weaving, Kyle Gallner, Kyra Sedgwick",
     "d": "A restless young woman leaves rural Texas with a charismatic con man, setting off on a dangerous journey through the American South.",
     "id": "tt33365126",
@@ -114,6 +150,30 @@ const movies = [
   },
   {
     "s": "Apple TV+",
+    "t": "F1: The Movie",
+    "year": "2025",
+    "g": "Sports drama",
+    "a": "Brad Pitt, Damson Idris, Javier Bardem",
+    "d": "A veteran driver returns to Formula One to help a struggling team and faces a rookie determined to beat him.",
+    "id": "tt16311594",
+    "r": "7.6",
+    "source": "https://www.justwatch.com/us/movie/f1",
+    "kind": "movie"
+  },
+  {
+    "s": "Apple TV+",
+    "t": "The Bloody Hundredth",
+    "year": "2024",
+    "g": "War documentary",
+    "a": "Tom Hanks, John Luckadoo, Robert Rosenthal",
+    "d": "Veterans of the 100th Bomb Group recount the raids over Europe that earned their unit its nickname during World War II.",
+    "id": "tt31510396",
+    "r": "7.5",
+    "source": "https://www.justwatch.com/us/movie/the-bloody-hundredth",
+    "kind": "movie"
+  },
+  {
+    "s": "Apple TV+",
     "t": "Tenzing",
     "year": "2026",
     "g": "Biographical adventure drama",
@@ -122,6 +182,18 @@ const movies = [
     "id": "tt6262770",
     "r": "7.4",
     "source": "https://www.apple.com/tv-pr/originals/tenzing/",
+    "kind": "movie"
+  },
+  {
+    "s": "Apple TV+",
+    "t": "The Last of the Sea Women",
+    "year": "2024",
+    "g": "Environmental documentary",
+    "a": "Jeju Island’s haenyeo divers · Directed by Sue Kim",
+    "d": "On South Korea’s Jeju Island, generations of women who dive for seafood without oxygen tanks fight to protect their waters and pass on their craft.",
+    "id": "tt14093994",
+    "r": "7.0",
+    "source": "https://www.justwatch.com/us/movie/the-last-of-the-sea-women",
     "kind": "movie"
   },
   {
@@ -150,6 +222,30 @@ const movies = [
   },
   {
     "s": "Apple TV+",
+    "t": "The Gorge",
+    "year": "2025",
+    "g": "Science fiction thriller",
+    "a": "Miles Teller, Anya Taylor-Joy, Sigourney Weaver",
+    "d": "Two snipers posted on opposite sides of a gorge form a bond as they discover what their employers want kept inside.",
+    "id": "tt13654226",
+    "r": "6.7",
+    "source": "https://www.justwatch.com/us/movie/the-gorge",
+    "kind": "movie"
+  },
+  {
+    "s": "Apple TV+",
+    "t": "Wolfs",
+    "year": "2024",
+    "g": "Crime comedy thriller",
+    "a": "George Clooney, Brad Pitt, Amy Ryan",
+    "d": "Two rival fixers arrive at the same hotel room to cover up a scandal. Their night takes a turn when the body starts moving.",
+    "id": "tt14257582",
+    "r": "6.5",
+    "source": "https://www.justwatch.com/us/movie/wolves-2024",
+    "kind": "movie"
+  },
+  {
+    "s": "Apple TV+",
     "t": "Echo Valley",
     "year": "2025",
     "g": "Psychological thriller",
@@ -158,6 +254,18 @@ const movies = [
     "id": "tt27052633",
     "r": "6.3",
     "source": "https://www.apple.com/tv-pr/originals/echo-valley/",
+    "kind": "movie"
+  },
+  {
+    "s": "Apple TV+",
+    "t": "Blitz",
+    "year": "2024",
+    "g": "Historical war drama",
+    "a": "Saoirse Ronan, Elliott Heffernan, Harris Dickinson",
+    "d": "A boy sent away from London during the Blitz slips off his evacuation train and tries to find his mother as bombs fall across the city.",
+    "id": "tt15939198",
+    "r": "6.2",
+    "source": "https://www.justwatch.com/us/movie/blitz-2024",
     "kind": "movie"
   },
   {
@@ -198,6 +306,42 @@ const movies = [
   },
   {
     "s": "Hulu",
+    "t": "The Secret Agent",
+    "year": "2025",
+    "g": "Political crime thriller",
+    "a": "Wagner Moura, Maria Fernanda Cândido, Gabriel Leone",
+    "d": "In 1977, a researcher returns to Recife hoping to reunite with his son. Carnival crowds offer little cover from the men tracking him.",
+    "id": "tt27847051",
+    "r": "7.2",
+    "source": "https://www.justwatch.com/us/movie/the-secret-agent-2025",
+    "kind": "movie"
+  },
+  {
+    "s": "Hulu",
+    "t": "Predator: Badlands",
+    "year": "2025",
+    "g": "Science fiction thriller",
+    "a": "Dimitrius Schuster-Koloamatangi, Elle Fanning",
+    "d": "An outcast Predator joins forces with a damaged android to hunt a creature his clan believes cannot be killed.",
+    "id": "tt31227572",
+    "r": "7.2",
+    "source": "https://www.justwatch.com/us/movie/predator-badlands-2025",
+    "kind": "movie"
+  },
+  {
+    "s": "Hulu",
+    "t": "The Order",
+    "year": "2024",
+    "g": "Historical crime thriller",
+    "a": "Jude Law, Nicholas Hoult, Tye Sheridan",
+    "d": "An FBI agent investigating bank robberies in the Pacific Northwest traces the money to a white supremacist group planning a wider attack.",
+    "id": "tt26625693",
+    "r": "6.7",
+    "source": "https://www.justwatch.com/us/movie/the-order-2024",
+    "kind": "movie"
+  },
+  {
+    "s": "Hulu",
     "t": "Springsteen: Deliver Me from Nowhere",
     "year": "2025",
     "g": "Biographical music drama",
@@ -230,6 +374,78 @@ const movies = [
     "id": "tt6341826",
     "r": "6.1",
     "source": "https://www.justwatch.com/us/movie/in-the-blink-of-an-eye-2026",
+    "kind": "movie"
+  },
+  {
+    "s": "HBO Max",
+    "t": "Dune: Part Two",
+    "year": "2024",
+    "g": "Science fiction drama",
+    "a": "Timothée Chalamet, Zendaya, Rebecca Ferguson",
+    "d": "Paul Atreides joins the Fremen resistance on Arrakis while visions of a war fought in his name haunt his pursuit of revenge.",
+    "id": "tt15239678",
+    "r": "8.4",
+    "source": "https://www.justwatch.com/us/movie/dune-part-two-2023",
+    "kind": "movie"
+  },
+  {
+    "s": "HBO Max",
+    "t": "One Battle After Another",
+    "year": "2025",
+    "g": "Political action thriller",
+    "a": "Leonardo DiCaprio, Sean Penn, Chase Infiniti",
+    "d": "When an old enemy resurfaces, a former revolutionary races to find his daughter and reckon with the people he left behind.",
+    "id": "tt30144839",
+    "r": "7.6",
+    "source": "https://www.justwatch.com/us/movie/the-battle-of-baktan-cross",
+    "kind": "movie"
+  },
+  {
+    "s": "HBO Max",
+    "t": "Sinners",
+    "year": "2025",
+    "g": "Supernatural thriller",
+    "a": "Michael B. Jordan, Hailee Steinfeld, Miles Caton",
+    "d": "Twin brothers return to Mississippi to open a juke joint. On opening night, the music draws strangers who need an invitation to come inside.",
+    "id": "tt31193180",
+    "r": "7.5",
+    "source": "https://www.justwatch.com/us/movie/sinners-2025",
+    "kind": "movie"
+  },
+  {
+    "s": "HBO Max",
+    "t": "Weapons",
+    "year": "2025",
+    "g": "Supernatural mystery",
+    "a": "Julia Garner, Josh Brolin, Alden Ehrenreich",
+    "d": "Every child but one in a school class vanishes on the same night. A teacher and a grieving father follow different leads through their town.",
+    "id": "tt26581740",
+    "r": "7.4",
+    "source": "https://www.justwatch.com/us/movie/weapons-2026",
+    "kind": "movie"
+  },
+  {
+    "s": "HBO Max",
+    "t": "Juror #2",
+    "year": "2024",
+    "g": "Legal thriller",
+    "a": "Nicholas Hoult, Toni Collette, J.K. Simmons",
+    "d": "A juror in a murder trial recognizes details from a night he drove home in a storm and begins to suspect he caused the victim’s death.",
+    "id": "tt27403986",
+    "r": "7.0",
+    "source": "https://www.justwatch.com/us/movie/juror-2",
+    "kind": "movie"
+  },
+  {
+    "s": "HBO Max",
+    "t": "Companion",
+    "year": "2025",
+    "g": "Science fiction thriller",
+    "a": "Sophie Thatcher, Jack Quaid, Lukas Gage",
+    "d": "A weekend at a secluded lake house turns violent when Iris learns how much control her boyfriend has over her life.",
+    "id": "tt26584495",
+    "r": "6.9",
+    "source": "https://www.justwatch.com/us/movie/companion-2025",
     "kind": "movie"
   },
   {
@@ -270,6 +486,30 @@ const movies = [
   },
   {
     "s": "HBO Max",
+    "t": "The Long Walk",
+    "year": "2025",
+    "g": "Dystopian psychological thriller",
+    "a": "Cooper Hoffman, David Jonsson, Mark Hamill",
+    "d": "Teenagers enter an endurance contest with a deadly rule. Anyone who falls below the required pace too many times is shot.",
+    "id": "tt10374610",
+    "r": "6.6",
+    "source": "https://www.justwatch.com/us/movie/the-long-walk-2025",
+    "kind": "movie"
+  },
+  {
+    "s": "HBO Max",
+    "t": "The Amateur",
+    "year": "2025",
+    "g": "Espionage thriller",
+    "a": "Rami Malek, Laurence Fishburne, Rachel Brosnahan",
+    "d": "A CIA analyst uses his technical skills to track the people responsible for an attack in London after his superiors refuse to act.",
+    "id": "tt0899043",
+    "r": "6.5",
+    "source": "https://www.justwatch.com/us/movie/amateur-2024",
+    "kind": "movie"
+  },
+  {
+    "s": "HBO Max",
     "t": "The Smashing Machine",
     "year": "2025",
     "g": "Sports biographical drama",
@@ -290,6 +530,90 @@ const movies = [
     "id": "tt21815562",
     "r": "5.9",
     "source": "https://www.justwatch.com/us/movie/wise-guys-2024",
+    "kind": "movie"
+  },
+  {
+    "s": "Peacock",
+    "t": "Alien: Romulus",
+    "year": "2024",
+    "g": "Science fiction horror",
+    "a": "Cailee Spaeny, David Jonsson, Archie Renaux",
+    "d": "Young workers looking for a way off a mining colony board a derelict space station to salvage equipment and discover what killed its crew.",
+    "id": "tt18412256",
+    "r": "7.1",
+    "source": "https://www.justwatch.com/us/movie/alien-romulus",
+    "kind": "movie"
+  },
+  {
+    "s": "Peacock",
+    "t": "Monkey Man",
+    "year": "2024",
+    "g": "Action thriller",
+    "a": "Dev Patel, Sharlto Copley, Pitobash",
+    "d": "An underground fighter takes a job at an exclusive club to get close to the powerful men responsible for his mother’s death.",
+    "id": "tt9214772",
+    "r": "6.8",
+    "source": "https://www.justwatch.com/us/movie/monkey-man",
+    "kind": "movie"
+  },
+  {
+    "s": "Peacock",
+    "t": "The AI Doc: Or How I Became an Apocaloptimist",
+    "year": "2026",
+    "g": "Technology documentary",
+    "a": "Daniel Roher, Sam Altman, Tristan Harris",
+    "d": "As he prepares for fatherhood, filmmaker Daniel Roher asks researchers and technology executives what artificial intelligence could mean for his child’s future.",
+    "id": "tt39150120",
+    "r": "6.8",
+    "source": "https://www.justwatch.com/us/movie/the-ai-doc-or-how-i-became-an-apocaloptimist",
+    "kind": "movie"
+  },
+  {
+    "s": "Peacock",
+    "t": "The Phoenician Scheme",
+    "year": "2025",
+    "g": "Crime comedy",
+    "a": "Benicio del Toro, Mia Threapleton, Michael Cera",
+    "d": "After surviving a plane crash, an industrialist names his estranged daughter as his heir and takes her along to close a risky deal.",
+    "id": "tt30840798",
+    "r": "6.6",
+    "source": "https://www.justwatch.com/us/movie/the-phoenician-scheme",
+    "kind": "movie"
+  },
+  {
+    "s": "Peacock",
+    "t": "Gary",
+    "year": "2024",
+    "g": "Biographical documentary",
+    "a": "Gary Coleman, Todd Bridges, Shannon Price",
+    "d": "Archival footage and interviews trace Gary Coleman’s rise to television stardom and the disputes over his earnings and independence that followed.",
+    "id": "tt33084905",
+    "r": "6.6",
+    "source": "https://www.justwatch.com/us/movie/gary",
+    "kind": "movie"
+  },
+  {
+    "s": "Peacock",
+    "t": "Bridget Jones: Mad About the Boy",
+    "year": "2025",
+    "g": "Romantic comedy-drama",
+    "a": "Renée Zellweger, Chiwetel Ejiofor, Leo Woodall",
+    "d": "Widowed and raising two children, Bridget returns to work and starts dating again while finding her own way through grief.",
+    "id": "tt32063050",
+    "r": "6.5",
+    "source": "https://www.justwatch.com/us/movie/bridget-jones-mad-about-the-boy",
+    "kind": "movie"
+  },
+  {
+    "s": "Peacock",
+    "t": "Reminders of Him",
+    "year": "2026",
+    "g": "Romantic drama",
+    "a": "Maika Monroe, Tyriq Withers, Rudy Pankow",
+    "d": "After serving time for a fatal accident, a mother returns home hoping to meet her daughter and finds an unlikely ally in a local bar owner.",
+    "id": "tt33714084",
+    "r": "6.4",
+    "source": "https://www.justwatch.com/us/movie/reminders-of-him",
     "kind": "movie"
   },
   {
@@ -353,77 +677,16 @@ const movies = [
     "kind": "movie"
   }
 ];
-const services=['Netflix','Apple TV+','Hulu','HBO Max','Peacock'];let filter='All';
-const view=document.body.dataset.view;
-const isHidden=view==='hidden-series'||view==='hidden-movies'||view==='hidden';
-const isMovies=view==='movies'||view==='hidden-movies';
-const allTitles=[...shows,...movies];
-const displayed=isMovies?movies:shows;
-function card(x){return `<article class="card" data-service="${x.s}" data-text="${(x.t+' '+x.a+' '+x.g+' '+x.d).toLowerCase()}"><img class="poster" src="https://images.metahub.space/poster/medium/${x.id}/img" alt="${x.t} poster" loading="lazy" onerror="if(!this.dataset.fallback){this.dataset.fallback='1';this.src='https://image.tmdb.org/t/p/w342/${x.id}.jpg'}else{this.onerror=null;this.src='https://placehold.co/240x360/25292c/c5f36b?text='+encodeURIComponent(this.alt.replace(/ poster$/,''))}"><div class="cardbody"><div class="cardtop"><div class="heading"><h3 class="title">${x.t}</h3>${isHidden?'':`<button class="remove" type="button" aria-label="Hide ${x.t}" title="Hide this title">×</button>`}</div><span class="year">${x.year}</span></div><div class="genre">${isHidden?(x.kind==='movie'?'Movie · ':'Series · '):''}${x.g}</div><p class="cast">${x.a}</p><p class="summary">${x.d}</p><div class="foot"><span class="rating">${x.r?`<b>★ ${x.r}</b><em>/ 10 · IMDb</em>`:`<em>IMDb rating unavailable</em>`}</span><a class="imdb" href="https://www.imdb.com/title/${x.id}/" target="_blank" rel="noopener">IMDb ↗</a></div></div></article>`}
 
-const hiddenTitles=new Set();
-const search=document.querySelector('#search'), catalogElement=document.querySelector('#catalog'), count=document.querySelector('#count'), empty=document.querySelector('#empty');
-let loaded=false, loadFailed=false;
-function render(){
-  const q=search.value.toLowerCase().trim();
-  let total=0;
-  if(loaded){
-    catalogElement.innerHTML=services.map(s=>{
-      if(filter!=='All'&&filter!==s)return '';
-      const arr=displayed.filter(x=>x.s===s&&hiddenTitles.has(x.t)===isHidden&&(!q||(x.t+' '+x.a+' '+x.g+' '+x.d).toLowerCase().includes(q)));
-      if(!arr.length)return '';
-      total+=arr.length;
-      return `<section class="service"><div class="servicehead"><h2>${s}</h2><small>${isHidden?(isMovies?'Hidden movies':'Hidden series'):isMovies?'Curated movies':'Curated series'}</small><span class="n">${arr.length} TITLES</span></div><div class="grid">${arr.map(card).join('')}</div></section>`;
-    }).join('');
-    // Preserve visibility of any saved titles that are no longer in the catalog.
-    if(isHidden&&!isMovies&&filter==='All'){
-      const known=new Set(allTitles.map(x=>x.t));
-      const unlisted=[...hiddenTitles].filter(t=>!known.has(t)&&(!q||t.toLowerCase().includes(q)));
-      if(unlisted.length){
-        total+=unlisted.length;
-        const section=document.createElement('section');
-        section.className='service';
-        const heading=document.createElement('h2');heading.textContent='Uncategorized hidden titles';section.append(heading);
-        const list=document.createElement('ul');
-        unlisted.forEach(t=>{const li=document.createElement('li');li.textContent=t;list.append(li)});
-        section.append(list);catalogElement.append(section);
-      }
-    }
-  }else catalogElement.innerHTML='';
-  count.textContent=loaded?`${total} ${total===1?'title':'titles'}`:'';
-  const hiddenCount=document.querySelector('#hiddenCount');
-  if(hiddenCount)hiddenCount.textContent=loaded?String(displayed.filter(x=>hiddenTitles.has(x.t)).length):'…';
-  empty.textContent=!loaded?(loadFailed?'Could not load saved titles. Refresh to try again.':'Loading saved titles…'):(isHidden&&!displayed.some(x=>hiddenTitles.has(x.t))?`No hidden ${isMovies?'movies':'series'} yet. Select X on ${isMovies?'Movies':'Series'} to hide a title.`:'No titles match that search.');
-  empty.style.display=loaded&&total?'none':'block';
-}
-async function loadHidden(){
-  try{
-    const r=await fetch('/api/hidden',{cache:'no-store'});
-    if(!r.ok)throw Error('Could not load hidden titles');
-    const items=await r.json();
-    if(!Array.isArray(items))throw Error('Invalid hidden list');
-    hiddenTitles.clear();
-    items.forEach(t=>{if(typeof t==='string')hiddenTitles.add(t)});
-    loaded=true;loadFailed=false;
-  }catch{loadFailed=true;}
-  render();
-}
-search.addEventListener('input',render);
-document.querySelectorAll('.pill').forEach(b=>b.addEventListener('click',()=>{
-  document.querySelectorAll('.pill').forEach(x=>x.classList.remove('active'));
-  b.classList.add('active');filter=b.dataset.filter;render();
-}));
-if(!isHidden)catalogElement.addEventListener('click',async e=>{
-  const b=e.target.closest('.remove');if(!b||b.disabled)return;
-  const title=b.closest('.card').querySelector('.title').textContent;
-  b.disabled=true;
-  try{
-    const r=await fetch('/api/hidden',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({title})});
-    if(!r.ok)throw Error('Could not save removal');
-    hiddenTitles.add(title);render();
-  }catch{b.disabled=false;alert('Could not save this removal. Please try again.');}
+if(typeof module!=='undefined')module.exports={shows,movies};
+else startLibrary({shows,movies},{
+  async read(){
+    const res=await fetch('/api/hidden',{cache:'no-store'});
+    if(!res.ok)throw Error('Could not load hidden titles');
+    return res.json();
+  },
+  async hide(title){
+    const res=await fetch('/api/hidden',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({title})});
+    if(!res.ok)throw Error('Could not save removal');
+  }
 });
-render();
-loadHidden();
-// Refresh saved state when returning via browser back/forward cache.
-window.addEventListener('pageshow',e=>{if(e.persisted)loadHidden()});

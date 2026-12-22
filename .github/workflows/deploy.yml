@@ -1,0 +1,38 @@
+name: Publish Movies
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: movies-production
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - name: Check application files
+        run: |
+          for file in catalog.js cloud.js library.js deploy.mjs; do node --check "$file"; done
+          node -e "JSON.parse(require('fs').readFileSync('hidden_titles.json','utf8'))"
+      - name: Authenticate to Movies
+        id: auth
+        uses: google-github-actions/auth@9f7340860df7cdfaba9f643d21e26ff0024a5e77 # v3
+        with:
+          project_id: movies-brezboxnow
+          workload_identity_provider: projects/245108748549/locations/global/workloadIdentityPools/movies-github/providers/github
+          service_account: github-deploy@movies-brezboxnow.iam.gserviceaccount.com
+          token_format: access_token
+          create_credentials_file: false
+      - name: Publish Firestore and Firebase Hosting
+        env:
+          MOVIES_ACCESS_TOKEN: ${{ steps.auth.outputs.access_token }}
+        run: node deploy.mjs

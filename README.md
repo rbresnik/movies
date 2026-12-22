@@ -1,25 +1,21 @@
 # Series Index
 
-A local streaming series and movie guide with poster art, search, service filters, IMDb links, and removable cards.
+[Open the public site](https://movies-brezboxnow.web.app/)
 
-## Run locally
+## Publishing
 
-The server is already running at http://127.0.0.1:8000/.
+Every push to `main` starts [Publish Movies](https://github.com/rbresnik/movies/actions/workflows/deploy.yml). GitHub Actions uses Google Workload Identity Federation to obtain short-lived credentials for the dedicated `movies-brezboxnow` project. The workflow checks JavaScript syntax and deploys Firestore rules, catalog data and Firebase Hosting through `deploy.mjs`.
 
-To start it again from PowerShell in this folder, run `python app_server.py`.
+Edit `catalog.js` to change the catalog. The committed `hidden_titles.json` controls which titles are excluded from the public lineup. Remove a title from that file to restore it. Movies must also meet the rating and genre filters. The full catalog and personal archive stay in private Firestore documents. Visitors can read the published lineup without signing in. Their own hides stay in their browser.
 
-Browse **Series** (`/index.html`) or **Movies** (`/movies.html`). Select X on either page to hide a title. Open **Hidden Series** (`/hidden.html`) or **Hidden Movies** (`/hidden-movies.html`) to see only the hidden titles of that type. Legacy unrecognized titles remain visible under Uncategorized hidden titles on Hidden Series. All pages share `catalog.js` and `hidden_titles.json`, so changes persist across refreshes and browsers using this server.
+## Local editing
 
-## Save removals through GitHub
+Run `python app_server.py` from this folder and open [the local site](http://127.0.0.1:8000/). Hiding a title on the local site updates `hidden_titles.json` for all browsers using that server.
 
-After removing titles, commit and push the changed state file:
+To publish those changes, run the following commands on main.
 
 ```powershell
 git add hidden_titles.json
 git commit -m "Update hidden titles"
-git push
+git push origin main
 ```
-
-On another checkout, run `git pull` before starting the local server to load the saved state.
-
-The GitHub repository is private.
