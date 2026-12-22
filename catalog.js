@@ -51,9 +51,314 @@ const shows = [
 {s:'Peacock',batch:2,t:'Gracepoint',year:'2014 · older alternative',g:'Crime mystery',a:'Anna Gunn, David Tennant, Michael Peña',d:'A small California coastal town is shaken by a child’s death, and two detectives discover that almost everyone has something to conceal. American adaptation of a British series.',id:'tt2402603',r:'6.1'},
 {s:'Peacock',batch:2,t:'Homicide: Life on the Street',year:'1993–1999 · older alternative',g:'Crime procedural / drama',a:'Andre Braugher, Richard Belzer, Yaphet Kotto',d:'Baltimore detectives work difficult homicide cases in an unusually realistic portrait of police work, interrogation and moral uncertainty.',id:'tt0106028',r:'8.7'}
 ];
+const movies = [
+  {
+    "s": "Netflix",
+    "t": "Train Dreams",
+    "year": "2025",
+    "g": "Period drama",
+    "a": "Joel Edgerton, Felicity Jones, Clifton Collins Jr.",
+    "d": "A logger and railroad worker builds a life in the American Northwest as rapid industrial change transforms the world around him.",
+    "id": "tt29768334",
+    "r": "7.5",
+    "source": "https://www.netflix.com/us/browse/genre/81397794",
+    "kind": "movie"
+  },
+  {
+    "s": "Netflix",
+    "t": "Nuremberg",
+    "year": "2025",
+    "g": "Historical legal drama",
+    "a": "Rami Malek, Russell Crowe, Michael Shannon",
+    "d": "An American psychiatrist examines Nazi leaders awaiting trial after World War II, trying to understand their personalities and the nature of their crimes.",
+    "id": "tt29567915",
+    "r": "7.3",
+    "source": "https://www.justwatch.com/us/movie/nuremberg-0",
+    "kind": "movie"
+  },
+  {
+    "s": "Netflix",
+    "t": "Song Sung Blue",
+    "year": "2025",
+    "g": "Biographical music drama",
+    "a": "Hugh Jackman, Kate Hudson, Michael Imperioli",
+    "d": "Two struggling Milwaukee musicians discover an unexpected opportunity when they form a Neil Diamond tribute band.",
+    "id": "tt30343021",
+    "r": "7.3",
+    "source": "https://www.netflix.com/title/82699474",
+    "kind": "movie"
+  },
+  {
+    "s": "Netflix",
+    "t": "Carolina Caroline",
+    "year": "2025 · U.S. release 2026",
+    "g": "Crime thriller",
+    "a": "Samara Weaving, Kyle Gallner, Kyra Sedgwick",
+    "d": "A restless young woman leaves rural Texas with a charismatic con man, setting off on a dangerous journey through the American South.",
+    "id": "tt33365126",
+    "r": "6.6",
+    "source": "https://www.justwatch.com/us/movie/carolina-caroline",
+    "kind": "movie"
+  },
+  {
+    "s": "Netflix",
+    "t": "A House of Dynamite",
+    "year": "2025",
+    "g": "Political thriller",
+    "a": "Idris Elba, Rebecca Ferguson, Gabriel Basso",
+    "d": "U.S. officials face agonizing choices when an unidentified missile threatens the country and time to respond rapidly runs out.",
+    "id": "tt32376165",
+    "r": "6.4",
+    "source": "https://www.netflix.com/us/browse/genre/81397794",
+    "kind": "movie"
+  },
+  {
+    "s": "Apple TV+",
+    "t": "Tenzing",
+    "year": "2026",
+    "g": "Biographical adventure drama",
+    "a": "Genden Phuntsok, Tom Hiddleston, Willem Dafoe",
+    "d": "The Himalayan climber Tenzing Norgay joins Edmund Hillary in an extraordinary expedition to Mount Everest. U.S./Australian production.",
+    "id": "tt6262770",
+    "r": "7.4",
+    "source": "https://www.apple.com/tv-pr/originals/tenzing/",
+    "kind": "movie"
+  },
+  {
+    "s": "Apple TV+",
+    "t": "Being Heumann",
+    "year": "2026",
+    "g": "Historical docudrama",
+    "a": "Ruth Madeley, Mark Ruffalo, Dylan O’Brien",
+    "d": "Disability-rights organizer Judy Heumann leads a 1977 protest at San Francisco’s federal building to press for accessibility protections.",
+    "id": "tt15095848",
+    "r": "6.9",
+    "source": "https://www.apple.com/tv-pr/originals/being-heumann/",
+    "kind": "movie"
+  },
+  {
+    "s": "Apple TV+",
+    "t": "The Lost Bus",
+    "year": "2025",
+    "g": "Disaster thriller / docudrama",
+    "a": "Matthew McConaughey, America Ferrera, Yul Vazquez",
+    "d": "During the devastating Camp Fire, a school bus driver and a teacher try to get their young passengers to safety.",
+    "id": "tt21103218",
+    "r": "6.8",
+    "source": "https://www.apple.com/tv-pr/originals/the-lost-bus/",
+    "kind": "movie"
+  },
+  {
+    "s": "Apple TV+",
+    "t": "Echo Valley",
+    "year": "2025",
+    "g": "Psychological thriller",
+    "a": "Julianne Moore, Sydney Sweeney, Domhnall Gleeson",
+    "d": "A horse trainer’s secluded Pennsylvania life is disrupted when her frightened adult daughter turns up covered in someone else's blood.",
+    "id": "tt27052633",
+    "r": "6.3",
+    "source": "https://www.apple.com/tv-pr/originals/echo-valley/",
+    "kind": "movie"
+  },
+  {
+    "s": "Apple TV+",
+    "t": "Highest 2 Lowest",
+    "year": "2025",
+    "g": "Crime thriller",
+    "a": "Denzel Washington, Jeffrey Wright, Ilfenesh Hadera",
+    "d": "A prominent New York music executive finds himself at the center of an intricate ransom scheme, forcing him to confront questions of loyalty and responsibility.",
+    "id": "tt31194612",
+    "r": "5.5",
+    "source": "https://www.apple.com/tv-pr/originals/highest-2-lowest/",
+    "kind": "movie"
+  },
+  {
+    "s": "Hulu",
+    "t": "A Complete Unknown",
+    "year": "2024 · Dec 25 release",
+    "g": "Biographical music drama",
+    "a": "Timothée Chalamet, Edward Norton, Elle Fanning",
+    "d": "A young Bob Dylan arrives in New York and begins reshaping the folk music scene as his fame and ambitions grow.",
+    "id": "tt11563598",
+    "r": "7.3",
+    "source": "https://www.justwatch.com/us/movie/a-complete-unknown",
+    "kind": "movie"
+  },
+  {
+    "s": "Hulu",
+    "t": "The Life of Chuck",
+    "year": "2024 · U.S. release 2025",
+    "g": "Speculative psychological drama",
+    "a": "Tom Hiddleston, Jacob Tremblay, Benjamin Pajak",
+    "d": "Three unusual chapters in an ordinary accountant’s life explore memory, mortality and the significance of everyday moments.",
+    "id": "tt12908150",
+    "r": "7.3",
+    "source": "https://www.justwatch.com/us/movie/the-life-of-chuck",
+    "kind": "movie"
+  },
+  {
+    "s": "Hulu",
+    "t": "Springsteen: Deliver Me from Nowhere",
+    "year": "2025",
+    "g": "Biographical music drama",
+    "a": "Jeremy Allen White, Jeremy Strong, Odessa Young",
+    "d": "Bruce Springsteen wrestles with personal struggles and artistic expectations as he begins recording the intimate album Nebraska.",
+    "id": "tt31923069",
+    "r": "6.6",
+    "source": "https://www.hulu.com/movie/49e49225-e6d9-4cd2-880a-c8f89f9b611b",
+    "kind": "movie"
+  },
+  {
+    "s": "Hulu",
+    "t": "Neighborhood Watch",
+    "year": "2025",
+    "g": "Crime mystery / thriller",
+    "a": "Jack Quaid, Jeffrey Dean Morgan, Malin Akerman",
+    "d": "A young man becomes convinced he witnessed an abduction, but when authorities dismiss his account, he turns to a skeptical former security guard.",
+    "id": "tt1714918",
+    "r": "6.2",
+    "source": "https://www.justwatch.com/us/movie/neighborhood-watch",
+    "kind": "movie"
+  },
+  {
+    "s": "Hulu",
+    "t": "In the Blink of an Eye",
+    "year": "2026",
+    "g": "Speculative science fiction drama",
+    "a": "Kate McKinnon, Rashida Jones, Daveed Diggs",
+    "d": "Three stories unfold in different eras, connecting the distant past, the present and humanity’s possible future.",
+    "id": "tt6341826",
+    "r": "6.1",
+    "source": "https://www.justwatch.com/us/movie/in-the-blink-of-an-eye-2026",
+    "kind": "movie"
+  },
+  {
+    "s": "HBO Max",
+    "t": "The Housemaid",
+    "year": "2025",
+    "g": "Psychological thriller",
+    "a": "Sydney Sweeney, Amanda Seyfried, Brandon Sklenar",
+    "d": "A woman takes a live-in housekeeping job with a wealthy couple and begins to suspect that their luxurious home conceals dangerous secrets.",
+    "id": "tt27543632",
+    "r": "6.7",
+    "source": "https://www.justwatch.com/us/movie/the-housemaid-0",
+    "kind": "movie"
+  },
+  {
+    "s": "HBO Max",
+    "t": "Lurker",
+    "year": "2025",
+    "g": "Psychological thriller",
+    "a": "Théodore Pellerin, Archie Madekwe, Havana Rose Liu",
+    "d": "A retail worker befriends a rising musician, becoming increasingly fixated on the status and access that come with their connection.",
+    "id": "tt13651462",
+    "r": "6.7",
+    "source": "https://www.hbomax.com/movie/2fd95ccf-00f2-4540-b649-b05c9570b0c3",
+    "kind": "movie"
+  },
+  {
+    "s": "HBO Max",
+    "t": "Christy",
+    "year": "2025",
+    "g": "Sports biographical drama",
+    "a": "Sydney Sweeney, Ben Foster, Merritt Wever",
+    "d": "Boxer Christy Martin battles for recognition in a male-dominated sport while navigating a perilous personal life.",
+    "id": "tt32323252",
+    "r": "6.6",
+    "source": "https://www.justwatch.com/us/movie/christy-2025",
+    "kind": "movie"
+  },
+  {
+    "s": "HBO Max",
+    "t": "The Smashing Machine",
+    "year": "2025",
+    "g": "Sports biographical drama",
+    "a": "Dwayne Johnson, Emily Blunt, Ryan Bader",
+    "d": "Mixed martial arts pioneer Mark Kerr grapples with the toll of competition, fame and addiction during his rise in the sport.",
+    "id": "tt11214558",
+    "r": "6.3",
+    "source": "https://www.justwatch.com/us/movie/the-smashing-machine",
+    "kind": "movie"
+  },
+  {
+    "s": "HBO Max",
+    "t": "The Alto Knights",
+    "year": "2025",
+    "g": "Historical crime drama",
+    "a": "Robert De Niro, Debra Messing, Cosmo Jarvis",
+    "d": "Two former friends, Frank Costello and Vito Genovese, become rival crime bosses competing for influence over New York’s underworld.",
+    "id": "tt21815562",
+    "r": "5.9",
+    "source": "https://www.justwatch.com/us/movie/wise-guys-2024",
+    "kind": "movie"
+  },
+  {
+    "s": "Peacock",
+    "t": "Disclosure Day",
+    "year": "2026",
+    "g": "Science fiction mystery / thriller",
+    "a": "Emily Blunt, Josh O’Connor, Colin Firth",
+    "d": "A meteorologist and a government whistleblower encounter evidence of a long-running conspiracy concerning extraterrestrial life.",
+    "id": "tt15047880",
+    "r": "6.3",
+    "source": "https://www.peacocktv.com/stream-movies/disclosure-day",
+    "kind": "movie"
+  },
+  {
+    "s": "Peacock",
+    "t": "Drop",
+    "year": "2025",
+    "g": "Suspense mystery / thriller",
+    "a": "Meghann Fahy, Brandon Sklenar, Violett Beane",
+    "d": "A first date at a Chicago restaurant takes a sinister turn when anonymous messages on a woman’s phone threaten someone she loves.",
+    "id": "tt32149847",
+    "r": "6.1",
+    "source": "https://www.justwatch.com/us/movie/drop-2025",
+    "kind": "movie"
+  },
+  {
+    "s": "Peacock",
+    "t": "The Sheriffs of Savage Wells",
+    "year": "2026",
+    "g": "Western romantic drama",
+    "a": "Ryann Bailey, Jeff Dickamore, James Gaisford",
+    "d": "Two unlikely rivals compete for a sheriff’s badge, then discover they must work together to protect the small frontier town.",
+    "id": "tt38630826",
+    "r": "5.6",
+    "source": "https://www.peacocktv.com/watch-online/movies/the-sheriffs-of-savage-wells/5b0b1d5a-c3b3-3849-ad21-154e1243b0e8",
+    "kind": "movie"
+  },
+  {
+    "s": "Peacock",
+    "t": "The Pool Boy",
+    "year": "2026",
+    "g": "Crime drama / thriller",
+    "a": "Ciera Angelia, Landon Brittain, Antonio Jaramillo",
+    "d": "A newcomer to Los Angeles gains entry to an exclusive social scene, but a high-profile murder puts his future in jeopardy.",
+    "id": "tt37969351",
+    "r": "5.3",
+    "source": "https://www.peacocktv.com/stream-movies/the-pool-boy",
+    "kind": "movie"
+  },
+  {
+    "s": "Peacock",
+    "t": "Strung",
+    "year": "2026",
+    "g": "Psychological thriller",
+    "a": "Chloe Bailey, Lynn Whitfield, Lucien Laviscount",
+    "d": "A violinist accepts a tutoring job with a wealthy household, then begins to question her safety and her connection to the family’s past.",
+    "id": "tt15532464",
+    "r": "5.0",
+    "source": "https://www.peacocktv.com/watch-online/movies/strung/513c8b74-2ccc-316d-87b6-edd90e3ae6a2",
+    "kind": "movie"
+  }
+];
 const services=['Netflix','Apple TV+','Hulu','HBO Max','Peacock'];let filter='All';
 const isHidden=document.body.dataset.view==='hidden';
-function card(x){return `<article class="card" data-service="${x.s}" data-text="${(x.t+' '+x.a+' '+x.g+' '+x.d).toLowerCase()}"><img class="poster" src="https://images.metahub.space/poster/medium/${x.id}/img" alt="${x.t} poster" loading="lazy" onerror="if(!this.dataset.fallback){this.dataset.fallback='1';this.src='https://image.tmdb.org/t/p/w342/${x.id}.jpg'}else{this.onerror=null;this.src='https://placehold.co/240x360/25292c/c5f36b?text='+encodeURIComponent('${x.t}')}"><div class="cardbody"><div class="cardtop"><div class="heading"><h3 class="title">${x.t}</h3>${isHidden?'':`<button class="remove" type="button" aria-label="Hide ${x.t}" title="Hide this title">×</button>`}</div><span class="year">${x.year}</span></div><div class="genre">${x.g}</div><p class="cast">${x.a}</p><p class="summary">${x.d}</p><div class="foot"><span class="rating">${x.r?`<b>★ ${x.r}</b><em>/ 10 · IMDb</em>`:`<em>IMDb rating unavailable</em>`}</span><a class="imdb" href="https://www.imdb.com/title/${x.id}/" target="_blank" rel="noopener">IMDb ↗</a></div></div></article>`}
+const isMovies=document.body.dataset.view==='movies';
+const allTitles=[...shows,...movies];
+const displayed=isHidden?allTitles:(isMovies?movies:shows);
+function card(x){return `<article class="card" data-service="${x.s}" data-text="${(x.t+' '+x.a+' '+x.g+' '+x.d).toLowerCase()}"><img class="poster" src="https://images.metahub.space/poster/medium/${x.id}/img" alt="${x.t} poster" loading="lazy" onerror="if(!this.dataset.fallback){this.dataset.fallback='1';this.src='https://image.tmdb.org/t/p/w342/${x.id}.jpg'}else{this.onerror=null;this.src='https://placehold.co/240x360/25292c/c5f36b?text='+encodeURIComponent(this.alt.replace(/ poster$/,''))}"><div class="cardbody"><div class="cardtop"><div class="heading"><h3 class="title">${x.t}</h3>${isHidden?'':`<button class="remove" type="button" aria-label="Hide ${x.t}" title="Hide this title">×</button>`}</div><span class="year">${x.year}</span></div><div class="genre">${isHidden?(x.kind==='movie'?'Movie · ':'Series · '):''}${x.g}</div><p class="cast">${x.a}</p><p class="summary">${x.d}</p><div class="foot"><span class="rating">${x.r?`<b>★ ${x.r}</b><em>/ 10 · IMDb</em>`:`<em>IMDb rating unavailable</em>`}</span><a class="imdb" href="https://www.imdb.com/title/${x.id}/" target="_blank" rel="noopener">IMDb ↗</a></div></div></article>`}
 
 const hiddenTitles=new Set();
 const search=document.querySelector('#search'), catalogElement=document.querySelector('#catalog'), count=document.querySelector('#count'), empty=document.querySelector('#empty');
@@ -64,14 +369,14 @@ function render(){
   if(loaded){
     catalogElement.innerHTML=services.map(s=>{
       if(filter!=='All'&&filter!==s)return '';
-      const arr=shows.filter(x=>x.s===s&&hiddenTitles.has(x.t)===isHidden&&(!q||(x.t+' '+x.a+' '+x.g+' '+x.d).toLowerCase().includes(q)));
+      const arr=displayed.filter(x=>x.s===s&&hiddenTitles.has(x.t)===isHidden&&(!q||(x.t+' '+x.a+' '+x.g+' '+x.d).toLowerCase().includes(q)));
       if(!arr.length)return '';
       total+=arr.length;
-      return `<section class="service"><div class="servicehead"><h2>${s}</h2><small>${isHidden?'Hidden series':'Curated series'}</small><span class="n">${arr.length} TITLES</span></div><div class="grid">${arr.map(card).join('')}</div></section>`;
+      return `<section class="service"><div class="servicehead"><h2>${s}</h2><small>${isHidden?'Hidden titles':isMovies?'Curated movies':'Curated series'}</small><span class="n">${arr.length} TITLES</span></div><div class="grid">${arr.map(card).join('')}</div></section>`;
     }).join('');
     // Preserve visibility of any saved titles that are no longer in the catalog.
     if(isHidden&&filter==='All'){
-      const known=new Set(shows.map(x=>x.t));
+      const known=new Set(allTitles.map(x=>x.t));
       const unlisted=[...hiddenTitles].filter(t=>!known.has(t)&&(!q||t.toLowerCase().includes(q)));
       if(unlisted.length){
         total+=unlisted.length;
@@ -87,7 +392,7 @@ function render(){
   count.textContent=loaded?`${total} ${total===1?'title':'titles'}`:'';
   const hiddenCount=document.querySelector('#hiddenCount');
   if(hiddenCount)hiddenCount.textContent=loaded?String(hiddenTitles.size):'…';
-  empty.textContent=!loaded?(loadFailed?'Could not load saved titles. Refresh to try again.':'Loading saved titles…'):(isHidden&&!hiddenTitles.size?'No hidden titles yet. Select X on the Active page to hide a title.':'No series match that search.');
+  empty.textContent=!loaded?(loadFailed?'Could not load saved titles. Refresh to try again.':'Loading saved titles…'):(isHidden&&!hiddenTitles.size?'No hidden titles yet. Select X on Series or Movies to hide a title.':'No titles match that search.');
   empty.style.display=loaded&&total?'none':'block';
 }
 async function loadHidden(){

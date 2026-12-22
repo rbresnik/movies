@@ -1,6 +1,6 @@
 # Series Index
 
-A local streaming-series guide with poster art, search, service filters, IMDb links, and removable cards.
+A local streaming series and movie guide with poster art, search, service filters, IMDb links, and removable cards.
 
 ## Run locally
 
@@ -8,7 +8,7 @@ The server is already running at http://127.0.0.1:8000/.
 
 To start it again from PowerShell in this folder, run `python app_server.py`.
 
-Select the X on a series to move it off the Active page. Open **Hidden** in the navigation (`/hidden.html`) to see all saved hidden titles, with their original details. Both pages use the same catalog and `hidden_titles.json`, so changes persist after refreshes and across browsers using this local server.
+Browse **Series** (`/index.html`) or **Movies** (`/movies.html`). Select X on either page to hide a title. Open **Hidden** (`/hidden.html`) to see saved titles from both catalogs, with their original details. All pages share `catalog.js` and `hidden_titles.json`, so changes persist across refreshes and browsers using this server.
 
 ## Save removals through GitHub
 
