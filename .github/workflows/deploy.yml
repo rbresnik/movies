@@ -36,3 +36,9 @@ jobs:
         env:
           MOVIES_ACCESS_TOKEN: ${{ steps.auth.outputs.access_token }}
         run: node deploy.mjs
+      - name: Verify the public site and private archive
+        run: |
+          curl --fail --silent --show-error --retry 3 https://movies-brezboxnow.web.app/movies.html | grep -F 'src="cloud.js"'
+          docs='https://firestore.googleapis.com/v1/projects/movies-brezboxnow/databases/(default)/documents'
+          curl --fail --silent --show-error --retry 3 "$docs/public/library" > /dev/null
+          test "$(curl -sS -o /dev/null -w '%{http_code}' "$docs/library/hidden")" = 403
