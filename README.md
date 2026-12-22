@@ -8,7 +8,7 @@ The server is already running at http://127.0.0.1:8000/.
 
 To start it again from PowerShell in this folder, run `python app_server.py`.
 
-Removed titles are saved in `hidden_titles.json`, so they stay hidden after a refresh and across browsers using this local server.
+Select the X on a series to move it off the Active page. Open **Hidden** in the navigation (`/hidden.html`) to see all saved hidden titles, with their original details. Both pages use the same catalog and `hidden_titles.json`, so changes persist after refreshes and across browsers using this local server.
 
 ## Save removals through GitHub
 
