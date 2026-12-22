@@ -354,10 +354,11 @@ const movies = [
   }
 ];
 const services=['Netflix','Apple TV+','Hulu','HBO Max','Peacock'];let filter='All';
-const isHidden=document.body.dataset.view==='hidden';
-const isMovies=document.body.dataset.view==='movies';
+const view=document.body.dataset.view;
+const isHidden=view==='hidden-series'||view==='hidden-movies'||view==='hidden';
+const isMovies=view==='movies'||view==='hidden-movies';
 const allTitles=[...shows,...movies];
-const displayed=isHidden?allTitles:(isMovies?movies:shows);
+const displayed=isMovies?movies:shows;
 function card(x){return `<article class="card" data-service="${x.s}" data-text="${(x.t+' '+x.a+' '+x.g+' '+x.d).toLowerCase()}"><img class="poster" src="https://images.metahub.space/poster/medium/${x.id}/img" alt="${x.t} poster" loading="lazy" onerror="if(!this.dataset.fallback){this.dataset.fallback='1';this.src='https://image.tmdb.org/t/p/w342/${x.id}.jpg'}else{this.onerror=null;this.src='https://placehold.co/240x360/25292c/c5f36b?text='+encodeURIComponent(this.alt.replace(/ poster$/,''))}"><div class="cardbody"><div class="cardtop"><div class="heading"><h3 class="title">${x.t}</h3>${isHidden?'':`<button class="remove" type="button" aria-label="Hide ${x.t}" title="Hide this title">×</button>`}</div><span class="year">${x.year}</span></div><div class="genre">${isHidden?(x.kind==='movie'?'Movie · ':'Series · '):''}${x.g}</div><p class="cast">${x.a}</p><p class="summary">${x.d}</p><div class="foot"><span class="rating">${x.r?`<b>★ ${x.r}</b><em>/ 10 · IMDb</em>`:`<em>IMDb rating unavailable</em>`}</span><a class="imdb" href="https://www.imdb.com/title/${x.id}/" target="_blank" rel="noopener">IMDb ↗</a></div></div></article>`}
 
 const hiddenTitles=new Set();
@@ -372,17 +373,17 @@ function render(){
       const arr=displayed.filter(x=>x.s===s&&hiddenTitles.has(x.t)===isHidden&&(!q||(x.t+' '+x.a+' '+x.g+' '+x.d).toLowerCase().includes(q)));
       if(!arr.length)return '';
       total+=arr.length;
-      return `<section class="service"><div class="servicehead"><h2>${s}</h2><small>${isHidden?'Hidden titles':isMovies?'Curated movies':'Curated series'}</small><span class="n">${arr.length} TITLES</span></div><div class="grid">${arr.map(card).join('')}</div></section>`;
+      return `<section class="service"><div class="servicehead"><h2>${s}</h2><small>${isHidden?(isMovies?'Hidden movies':'Hidden series'):isMovies?'Curated movies':'Curated series'}</small><span class="n">${arr.length} TITLES</span></div><div class="grid">${arr.map(card).join('')}</div></section>`;
     }).join('');
     // Preserve visibility of any saved titles that are no longer in the catalog.
-    if(isHidden&&filter==='All'){
+    if(isHidden&&!isMovies&&filter==='All'){
       const known=new Set(allTitles.map(x=>x.t));
       const unlisted=[...hiddenTitles].filter(t=>!known.has(t)&&(!q||t.toLowerCase().includes(q)));
       if(unlisted.length){
         total+=unlisted.length;
         const section=document.createElement('section');
         section.className='service';
-        const heading=document.createElement('h2');heading.textContent='Other hidden titles';section.append(heading);
+        const heading=document.createElement('h2');heading.textContent='Uncategorized hidden titles';section.append(heading);
         const list=document.createElement('ul');
         unlisted.forEach(t=>{const li=document.createElement('li');li.textContent=t;list.append(li)});
         section.append(list);catalogElement.append(section);
@@ -391,8 +392,8 @@ function render(){
   }else catalogElement.innerHTML='';
   count.textContent=loaded?`${total} ${total===1?'title':'titles'}`:'';
   const hiddenCount=document.querySelector('#hiddenCount');
-  if(hiddenCount)hiddenCount.textContent=loaded?String(hiddenTitles.size):'…';
-  empty.textContent=!loaded?(loadFailed?'Could not load saved titles. Refresh to try again.':'Loading saved titles…'):(isHidden&&!hiddenTitles.size?'No hidden titles yet. Select X on Series or Movies to hide a title.':'No titles match that search.');
+  if(hiddenCount)hiddenCount.textContent=loaded?String(displayed.filter(x=>hiddenTitles.has(x.t)).length):'…';
+  empty.textContent=!loaded?(loadFailed?'Could not load saved titles. Refresh to try again.':'Loading saved titles…'):(isHidden&&!displayed.some(x=>hiddenTitles.has(x.t))?`No hidden ${isMovies?'movies':'series'} yet. Select X on ${isMovies?'Movies':'Series'} to hide a title.`:'No titles match that search.');
   empty.style.display=loaded&&total?'none':'block';
 }
 async function loadHidden(){

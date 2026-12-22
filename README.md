@@ -8,7 +8,7 @@ The server is already running at http://127.0.0.1:8000/.
 
 To start it again from PowerShell in this folder, run `python app_server.py`.
 
-Browse **Series** (`/index.html`) or **Movies** (`/movies.html`). Select X on either page to hide a title. Open **Hidden** (`/hidden.html`) to see saved titles from both catalogs, with their original details. All pages share `catalog.js` and `hidden_titles.json`, so changes persist across refreshes and browsers using this server.
+Browse **Series** (`/index.html`) or **Movies** (`/movies.html`). Select X on either page to hide a title. Open **Hidden Series** (`/hidden.html`) or **Hidden Movies** (`/hidden-movies.html`) to see only the hidden titles of that type. Legacy unrecognized titles remain visible under Uncategorized hidden titles on Hidden Series. All pages share `catalog.js` and `hidden_titles.json`, so changes persist across refreshes and browsers using this server.
 
 ## Save removals through GitHub
 
