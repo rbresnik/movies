@@ -3,11 +3,12 @@ const services=['Netflix','Apple TV+','Hulu','HBO Max','Peacock'];let filter='Al
 const view=document.body.dataset.view;
 const isHidden=view==='hidden-series'||view==='hidden-movies'||view==='hidden';
 const isMovies=view==='movies'||view==='hidden-movies';
+const isTopMovies=view==='movies'||view==='hidden-movies';
 const allTitles=[...shows,...movies];
 const minimumMovieRating=6.0;
 const excludedMovieGenres=/\b(?:comed(?:y|ies|ic)|romanc(?:e|es)|romantic|rom[ -]?com|dramedy)\b/i;
 const displayed=isMovies
-  ? movies.filter(movie=>isHidden || (Number(movie.r)>=minimumMovieRating && !excludedMovieGenres.test(movie.g)))
+  ? movies.filter(movie=>isTopMovies ? true : (isHidden || (Number(movie.r)>=minimumMovieRating && !excludedMovieGenres.test(movie.g))))
   : shows;
 const paths={
   series:'M8 3l4 4 4-4 M5 7h14q2 0 2 2v10q0 2-2 2H5q-2 0-2-2V9q0-2 2-2Z M8 14h.1 M12 14h.1 M16 14h.1',
@@ -30,19 +31,21 @@ document.querySelector('nav').innerHTML=`
   <a class="logo" href="index.html" aria-label="Series Index"><svg viewBox="0 0 40 40" aria-hidden="true"><path fill="currentColor" d="M4 7Q4 1 10 4L35 17Q40 20 35 23L10 36Q4 39 4 33Z"/><path fill="white" d="M14 12L28 20 14 28Z"/></svg></a>
   ${pages.map(([id,url,text,symbol])=>`<a href="${url}.html" ${view===id?'aria-current="page"':''}><span>${icon(symbol)}</span>${text}</a>`).join('')}`;
 document.querySelector('.search').insertAdjacentHTML('afterbegin',icon('search'));
-document.querySelector('.filters').innerHTML=['All',...services].map(s=>
+  document.querySelector('.filters').innerHTML=isTopMovies?'':['All',...services].map(s=>
   `<button class="pill" aria-pressed="${s==='All'}" data-filter="${s}">${icon('check')}${s==='All'?'All services':s}</button>`).join('');
 const layouts=document.querySelector('.layouts');
-layouts.innerHTML=['grid','list'].map(name=>`<button data-layout="${name}" aria-label="${name} view" title="${name} view">${icon(name)}</button>`).join('');
-function setLayout(layout){
-  document.body.classList.toggle('compact',layout==='list');
-  for(const b of layouts.children)b.setAttribute('aria-pressed',b.dataset.layout===layout);
+if(layouts){
+  layouts.innerHTML=['grid','list'].map(name=>`<button data-layout="${name}" aria-label="${name} view" title="${name} view">${icon(name)}</button>`).join('');
+  function setLayout(layout){
+    document.body.classList.toggle('compact',layout==='list');
+    for(const b of layouts.children)b.setAttribute('aria-pressed',b.dataset.layout===layout);
+  }
+  setLayout(localStorage.getItem('layout') || 'grid');
+  layouts.onclick=e=>{
+    const btn=e.target.closest('button');
+    if(btn){setLayout(btn.dataset.layout);localStorage.setItem('layout',btn.dataset.layout)}
+  };
 }
-setLayout(localStorage.getItem('layout') || 'grid');
-layouts.onclick=e=>{
-  const btn=e.target.closest('button');
-  if(btn){setLayout(btn.dataset.layout);localStorage.setItem('layout',btn.dataset.layout)}
-};
 const imdb=(x,label='IMDb')=>`<a class="imdb" href="https://www.imdb.com/title/${x.id}/" target="_blank" rel="noopener">${label} ${icon('link')}</a>`;
 const rating=x=>x.r?`<span class="rating">${icon('star')} ${x.r}</span>`:'';
 const featured=document.querySelector('#featured');
@@ -66,7 +69,7 @@ featured.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{
   slide=(slide+(i?1:-1)+picks.length)%picks.length;showFeature();
 });
 function updateFeatured(q){
-  featured.hidden=isHidden||!loaded||!!q||filter!=='All';
+  featured.hidden=isTopMovies||isHidden||!loaded||!!q||filter!=='All';
   if(featured.hidden)return;
   const next=services.map(s=>displayed.filter(x=>x.s===s&&!hiddenTitles.has(x.t)).sort((a,b)=>b.r-a.r)[0])
     .filter(Boolean).sort((a,b)=>b.r-a.r);
@@ -76,7 +79,8 @@ function updateFeatured(q){
   }
 }
 function card(x){
-  return `<article class="card">
+  return `<article class="card${isTopMovies?' ranked-card':''}">
+    ${isTopMovies?`<span class="rank" aria-label="Rank ${x.rank}">${x.rank}</span>`:''}
     <img class="poster" src="https://images.metahub.space/poster/medium/${x.id}/img" alt="${x.t} poster" loading="lazy" onerror="this.onerror=null;this.src='https://images.metahub.space/background/medium/${x.id}/img'">
     ${isHidden?'':`<button class="remove" type="button" aria-label="Hide ${x.t}" title="Hide this title"></button>`}
     <div class="cardbody">
@@ -102,7 +106,11 @@ function render(){
   updateFeatured(q);
   let total=0;
   if(loaded){
-    catalogElement.innerHTML=services.map(s=>{
+    if(isTopMovies){
+      const arr=displayed.filter(x=>hiddenTitles.has(x.t)===isHidden&&(!q||(x.t+' '+x.a+' '+x.g+' '+x.d).toLowerCase().includes(q))).sort((a,b)=>a.rank-b.rank);
+      total=arr.length;
+      catalogElement.innerHTML=arr.length?`<section class="top-movies"><div class="grid">${arr.map(card).join('')}</div></section>`:'';
+    }else catalogElement.innerHTML=services.map(s=>{
       if(filter!=='All'&&filter!==s)return '';
       const arr=displayed.filter(x=>x.s===s&&hiddenTitles.has(x.t)===isHidden&&(!q||(x.t+' '+x.a+' '+x.g+' '+x.d).toLowerCase().includes(q)));
       if(!arr.length)return '';
@@ -124,7 +132,7 @@ function render(){
       }
     }
   }else catalogElement.innerHTML='';
-  count.textContent=loaded?`${total} ${total===1?'title':'titles'}`:'';
+  count.textContent=loaded?(isTopMovies&&!isHidden?`${total} shown · ${displayed.length} total`:`${total} ${total===1?'title':'titles'}`):'';
   empty.textContent=!loaded?(loadFailed?'Could not load saved titles. Refresh to try again.':'Loading saved titles…'):(isHidden&&!displayed.some(x=>hiddenTitles.has(x.t))?`No hidden ${isMovies?'movies':'series'} yet. Select X on ${isMovies?'Movies':'Series'} to hide a title.`:'No titles match that search.');
   empty.style.display=loaded&&total?'none':'block';
 }

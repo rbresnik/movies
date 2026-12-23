@@ -1,10 +1,12 @@
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from threading import Lock
+from urllib.request import urlopen
 import json
 
 ROOT = Path(__file__).resolve().parent
 STATE = ROOT / "hidden_titles.json"
+LIVE_CONFIG = "https://movies-brezboxnow.web.app/firebase-config.json"
 LOCK = Lock()
 
 class Handler(SimpleHTTPRequestHandler):
@@ -21,6 +23,30 @@ class Handler(SimpleHTTPRequestHandler):
         self.wfile.write(body)
 
     def do_GET(self):
+        path = self.path.split("?", 1)[0]
+        if path == "/firebase-config.json":
+            try:
+                with urlopen(LIVE_CONFIG, timeout=10) as response:
+                    config = json.loads(response.read().decode("utf-8"))
+                if config.get("projectId") != "movies-brezboxnow":
+                    raise ValueError("Unexpected Firebase project")
+            except Exception as error:
+                return self.send_json({"error": "Could not load Firebase configuration"}, 502)
+            return self.send_json(config)
+        if path in {"/", "/index.html", "/movies.html", "/hidden.html", "/hidden-movies.html"}:
+            file_path = ROOT / ("index.html" if path == "/" else path.lstrip("/"))
+            try:
+                body = file_path.read_text(encoding="utf-8")
+            except OSError:
+                return self.send_error(404)
+            encoded = body.encode("utf-8")
+            self.send_response(200)
+            self.send_header("Content-Type", "text/html; charset=utf-8")
+            self.send_header("Cache-Control", "no-store")
+            self.send_header("Content-Length", str(len(encoded)))
+            self.end_headers()
+            self.wfile.write(encoded)
+            return
         if self.path == "/api/hidden":
             with LOCK:
                 try:

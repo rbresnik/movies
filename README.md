@@ -19,11 +19,11 @@ If the Google account specified in [deploy.mjs](deploy.mjs) is missing or its lo
 
 ### 2. Push the changes
 
-Work on `main`. Review the changes and stage the files you intend to publish. For example, after updating the catalog and hidden titles, run
+Work on `main`. Review the changes and stage the files you intend to publish. Catalog changes are written directly to Firestore. For site or hidden-list changes, stage the relevant files, then run
 
 ```powershell
 git status --short --branch
-git add catalog.js hidden_titles.json
+git add .
 git diff --cached
 git commit -m "Update the movie catalog"
 git push origin main
@@ -33,7 +33,7 @@ If the intended revision is already on GitHub, skip this step.
 
 ### 3. Publish the same revision manually
 
-Run this block if the workflow did not deploy the commit. The script reads files directly from the current folder and replaces the Firestore catalog and shared hidden list. These checks prevent publishing uncommitted changes or an outdated checkout.
+Run this block if the workflow did not deploy the commit. The script reads the catalog from Firestore, updates the shared hidden list from `hidden_titles.json`, publishes the filtered public lineup, and releases the web files. These checks prevent publishing uncommitted changes or an outdated checkout.
 
 ```powershell
 git fetch origin main
@@ -51,7 +51,7 @@ try {
 }
 ```
 
-The script applies [Firestore rules](firestore.rules), writes and verifies the catalog, updates the public lineup, and releases the web files to Firebase Hosting. If the script fails after writing Firestore, the new data may already be visible. Fix the reported error and run the block again.
+The script applies [Firestore rules](firestore.rules), verifies the catalog, updates the public lineup from Firestore and the shared hidden list, and releases the web files to Firebase Hosting. If the script fails after writing Firestore, the new data may already be visible. Fix the reported error and run the block again.
 
 ### 4. Verify the release
 
@@ -63,6 +63,6 @@ Pushes to `main` trigger [deploy.yml](.github/workflows/deploy.yml). The workflo
 
 ## Local editing and visibility
 
-Run `python app_server.py` and open [the local site](http://127.0.0.1:8000/). Edit `catalog.js` to change titles. Hiding a title locally updates `hidden_titles.json` for everyone using that local server. Remove a title from the file to restore it. Published movies also need an IMDb rating of at least 6.0 and must pass the comedy and romance exclusions.
+Run `python app_server.py` and open [the local site](http://127.0.0.1:8000/). The page reads the catalog from the public Firestore document at `public/library`. Hides are saved in the current browser's local storage on both local and live sites. Firestore is the source of truth for the catalog. Published movies need an IMDb rating of at least 6.0 and must pass the comedy and romance exclusions.
 
-This repository is public. Anyone can read the committed catalog and hidden titles, even though Firestore restricts public reads to the filtered lineup. On the live site, each visitor’s own hides stay in their browser.
+This repository is public. Anyone can read the committed hidden titles, while Firestore restricts public reads to the filtered lineup. On the live site, each visitor’s own hides stay in their browser.

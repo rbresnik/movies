@@ -21,7 +21,7 @@ jobs:
           persist-credentials: false
       - name: Check application files
         run: |
-          for file in catalog.js cloud.js library.js deploy.mjs; do node --check "$file"; done
+          for file in cloud.js library.js deploy.mjs; do node --check "$file"; done
           node -e "JSON.parse(require('fs').readFileSync('hidden_titles.json','utf8'))"
       - name: Authenticate to Movies
         id: auth

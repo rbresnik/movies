@@ -4,26 +4,26 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0c0c0e">
-  <title>Movies — Series Index</title>
+  <title>Top Movies Since 2000 — Series Index</title>
   <link rel="stylesheet" href="theme.css">
 </head>
 <body data-view="movies">
   <nav aria-label="Library"></nav>
   <main>
     <header>
-      <h1>Movies</h1>
+      <h1>Top Movies Since 2000</h1>
       <span id="count" aria-live="polite"></span>
-      <label class="search"><input type="search" id="search" placeholder="Search titles, actors, genres" aria-label="Search titles, actors, genres"></label>
-      <div class="layouts" role="group" aria-label="Card layout"></div>
+      <label class="search"><input type="search" id="search" placeholder="Search the top 20 movies" aria-label="Search movies"></label>
     </header>
+    <p class="intro">Eighty highly rated U.S. movies released since 2000, ranked by IMDb rating.</p>
     <section id="featured" aria-label="Featured titles" hidden></section>
-    <div class="filters" role="group" aria-label="Streaming service"></div>
+    <div class="filters" role="group" aria-label="Streaming service" hidden></div>
     <div id="catalog"></div>
     <div id="empty" role="status"></div>
-    <footer>Movies rated 6.0 or higher on IMDb, ranked by rating within each service. Comedy and romance are excluded. U.S. availability and ratings can change.</footer>
+    <footer>Ranked by IMDb user rating. Ratings can change over time.</footer>
   </main>
   <div id="snack" role="status"></div>
   <script src="library.js"></script>
-  <script src="catalog.js"></script>
+  <script type="module" src="cloud.js"></script>
 </body>
 </html>

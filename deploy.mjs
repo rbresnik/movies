@@ -2,7 +2,6 @@ import {readFileSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
 import {gzipSync} from 'node:zlib';
 import {createHash} from 'node:crypto';
-import catalog from './catalog.js';
 
 const project='movies-brezboxnow';
 const token=process.env.MOVIES_ACCESS_TOKEN || execFileSync('powershell.exe',['-NoProfile','-Command','gcloud.cmd auth print-access-token --account=brezboxnow@gmail.com'],{encoding:'utf8'}).trim();
@@ -38,18 +37,19 @@ function value(v){
 }
 const titles=JSON.parse(read('hidden_titles.json'));
 if(!Array.isArray(titles)||titles.some(t=>typeof t!=='string')||
-   !catalog.shows?.length||!catalog.movies?.length)throw Error('Invalid catalog or hidden titles');
-const writes=[{update:{name:base+'/library/catalog',fields:value(catalog).mapValue.fields}},
-  {update:{name:base+'/library/hidden',fields:value({titles}).mapValue.fields}}];
+   !Array.isArray(titles))throw Error('Invalid hidden titles');
+const stored=await api(store+'/library/catalog');
+const decode=v=>v.stringValue??(v.integerValue!==undefined?Number(v.integerValue):v.doubleValue!==undefined?Number(v.doubleValue):v.booleanValue??(v.arrayValue?(v.arrayValue.values||[]).map(decode):v.mapValue?Object.fromEntries(Object.entries(v.mapValue.fields||{}).map(([k,x])=>[k,decode(x)])):v.nullValue!==undefined?null:undefined));
+const catalog={shows:decode(stored.fields.shows),movies:decode(stored.fields.movies)};
+if(!catalog.shows.length||!catalog.movies.length)throw Error('Firestore catalog is empty');
+const writes=[{update:{name:base+'/library/hidden',fields:value({titles}).mapValue.fields}}];
 await api(store+':commit','POST',{writes});
 const saved=(await api(store+'/library/hidden')).fields.titles.arrayValue;
 const savedTitles=(saved.values||[]).map(v=>v.stringValue);
 if(JSON.stringify(titles)!==JSON.stringify(savedTitles))throw Error('Hidden titles mismatch');
 const fields=(await api(store+'/library/catalog')).fields;
-for(const k of ['shows','movies']){
-  if(fields[k].arrayValue.values.length!==catalog[k].length)throw Error('Catalog mismatch');
-}
-console.log('Verified catalog and',savedTitles.length,'hidden titles');
+for(const k of ['shows','movies'])if(fields[k].arrayValue.values.length!==catalog[k].length)throw Error('Catalog mismatch');
+console.log('Verified Firestore catalog and',savedTitles.length,'hidden titles');
 // Publish only the active lineup. The personal archive stays private.
 const visible=({t})=>!savedTitles.includes(t);
 const lineup={
@@ -68,8 +68,8 @@ function add(path,content){
 for(const path of ['theme.css','library.js','cloud.js','fonts/roboto.woff2','fonts/LICENSE'])add(path,readFileSync(path));
 add('firebase-config.json',JSON.stringify(config));
 for(const path of ['index.html','movies.html','hidden.html','hidden-movies.html']){
-  const html=read(path).replace('<script src="catalog.js">','<script type="module" src="cloud.js">');
-  if(html.includes('catalog.js')||!html.includes('src="cloud.js"'))throw Error('Unexpected template');
+  const html=read(path);
+  if(!html.includes('src="cloud.js"'))throw Error('Unexpected template without Firestore loader');
   add(path,html);
 }
 const hosting='https://firebasehosting.googleapis.com/v1beta1/';
